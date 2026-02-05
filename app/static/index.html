@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelloWorld AI Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.25),transparent_55%)]"></div>
+      <div class="absolute -top-24 right-0 h-64 w-64 rounded-full bg-sky-500/30 blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+
+      <main class="relative mx-auto flex max-w-6xl flex-col gap-12 px-6 py-12">
+        <header class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.3em] text-sky-300">Fullstack AI Starter</p>
+            <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
+              HelloWorld AI Studio
+            </h1>
+            <p class="mt-4 max-w-xl text-base text-slate-300">
+              Baue schnell eine moderne AI-Anwendung mit Python, FastAPI und einem eleganten Frontend.
+              Bereit für Azure Container Apps inkl. CI/CD Pipeline.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <div class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300">
+              FastAPI
+            </div>
+            <div class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300">
+              Tailwind UI
+            </div>
+            <div class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300">
+              Azure Ready
+            </div>
+          </div>
+        </header>
+
+        <section class="grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
+          <div class="glass-panel p-8">
+            <h2 class="text-2xl font-semibold">Dein AI Workspace</h2>
+            <p class="mt-2 text-sm text-slate-300">
+              Stelle eine Frage und erhalte sofort eine strukturierte Antwort. Passe die Logik in
+              <span class="font-semibold text-slate-100">app/ai.py</span> an, um echte Modelle zu integrieren.
+            </p>
+            <div class="mt-6 flex flex-col gap-4">
+              <label class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400" for="prompt">
+                Prompt
+              </label>
+              <textarea
+                id="prompt"
+                rows="5"
+                class="w-full rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-sm text-slate-100 shadow-lg outline-none transition focus:border-sky-400"
+                placeholder="Z.B. Erstelle mir eine Roadmap für ein AI SaaS Produkt..."
+              ></textarea>
+              <button
+                id="sendBtn"
+                class="inline-flex items-center justify-center gap-3 rounded-full bg-sky-400 px-6 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:bg-sky-300"
+              >
+                Antwort generieren
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-panel flex flex-col gap-6 p-8">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Antwort</p>
+              <h3 class="mt-3 text-xl font-semibold">AI Output</h3>
+            </div>
+            <div id="response" class="flex-1 whitespace-pre-line rounded-2xl border border-white/10 bg-slate-950/70 p-5 text-sm text-slate-200">
+              Noch keine Antwort. Tippe eine Frage und starte die Generierung.
+            </div>
+            <div class="flex flex-col gap-3 text-xs text-slate-400">
+              <div class="flex items-center justify-between">
+                <span>Health Check</span>
+                <span id="healthStatus" class="rounded-full bg-white/10 px-3 py-1">prüfe...</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>API Endpoint</span>
+                <span class="rounded-full bg-white/10 px-3 py-1">/api/chat</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid gap-6 md:grid-cols-3">
+          <div class="glass-panel p-6">
+            <h4 class="text-lg font-semibold">1. Build & Run</h4>
+            <p class="mt-2 text-sm text-slate-300">
+              Starte lokal mit <span class="font-semibold text-slate-100">uvicorn app.main:app</span> oder
+              baue das Docker-Image für Azure Container Apps.
+            </p>
+          </div>
+          <div class="glass-panel p-6">
+            <h4 class="text-lg font-semibold">2. Customize</h4>
+            <p class="mt-2 text-sm text-slate-300">
+              Verbinde OpenAI, Azure OpenAI oder eigene Modelle. Die Pipeline ist bereit für Secrets.
+            </p>
+          </div>
+          <div class="glass-panel p-6">
+            <h4 class="text-lg font-semibold">3. Deploy</h4>
+            <p class="mt-2 text-sm text-slate-300">
+              CI/CD Workflow baut, pusht und deployt direkt in Azure. Siehe README für Setup.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
